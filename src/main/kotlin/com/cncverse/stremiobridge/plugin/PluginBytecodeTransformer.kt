@@ -130,7 +130,7 @@ object PluginBytecodeTransformer {
                                     }
 
                                     override fun visitFieldInsn(opcode: Int, owner: String, name: String, descriptor: String) {
-                                        if (isUIClass(owner)) {
+                                        if (isUIClass(owner) || (name == "\$stable" && descriptor == "I")) {
                                             val type = Type.getType(descriptor)
                                             when (opcode) {
                                                 Opcodes.GETSTATIC -> pushDefault(type)
